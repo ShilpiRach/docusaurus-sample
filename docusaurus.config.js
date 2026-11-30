@@ -1,7 +1,7 @@
 // @ts-check
 
 // Build-time knobs for negative and routing-variant tests:
-//   DOCS_BASE_URL=/hello/       -> Builder should reject the deployment with the baseUrl message.
+//   DOCS_BASE_URL=/            -> also change builder.yaml path to / for root hosting.
 //   DOCS_TRAILING_SLASH=false   -> pages are emitted as `intro.html` instead of `intro/index.html`.
 const trailingSlash =
   process.env.DOCS_TRAILING_SLASH === 'false'
@@ -15,9 +15,17 @@ const config = {
   title: 'Hello Docusaurus',
   tagline: 'Static page routing test for App Service Builder',
   url: 'https://example.com',
-  baseUrl: process.env.DOCS_BASE_URL || '/',
+  baseUrl: process.env.DOCS_BASE_URL || '/help/',
   trailingSlash,
   onBrokenLinks: 'throw',
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en', 'fr'],
+    localeConfigs: {
+      en: { label: 'English' },
+      fr: { label: 'Français' },
+    },
+  },
 
   presets: [
     [
@@ -33,7 +41,10 @@ const config = {
   themeConfig: {
     navbar: {
       title: 'Hello Docusaurus',
-      items: [{ type: 'docSidebar', sidebarId: 'docs', label: 'Docs', position: 'left' }],
+      items: [
+        { type: 'docSidebar', sidebarId: 'docs', label: 'Docs', position: 'left' },
+        { type: 'localeDropdown', position: 'right' },
+      ],
     },
   },
 };
