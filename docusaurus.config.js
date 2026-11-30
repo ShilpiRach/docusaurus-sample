@@ -15,7 +15,7 @@ const config = {
   title: 'Hello Docusaurus',
   tagline: 'Static page routing test for App Service Builder',
   url: 'https://example.com',
-  baseUrl: process.env.DOCS_BASE_URL || '/help/',
+  baseUrl: process.env.DOCS_BASE_URL || '/',
   trailingSlash,
   onBrokenLinks: 'throw',
   i18n: {
