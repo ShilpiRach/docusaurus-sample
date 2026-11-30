@@ -4,4 +4,4 @@ components:
   platform: nodejs
   platformVersion: 22
   output: build
-  path: /
+  path: /help
